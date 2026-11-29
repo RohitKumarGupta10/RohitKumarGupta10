@@ -1,447 +1,230 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Rohit Kumar Gupta | QA Engineer</title>
-<meta name="description" content="QA Engineer specializing in web application testing, API testing, test automation, e-commerce, Salesforce, payment gateway testing and performance testing."/>
-<meta name="author" content="Rohit Kumar Gupta"/>
-<meta name="theme-color" content="#2563eb"/><meta property="og:title" content="Rohit Kumar Gupta | QA Engineer"/><meta property="og:description" content="Web, API, payment gateway, Salesforce and automation testing."/>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='73' font-size='68' font-weight='700' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' fill='white'>R</text></svg>"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet"/>
-<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
-<style>
-:root{--bg:#f7f9fc;--surface:#fff;--soft:#f1f5f9;--text:#172033;--text2:#475467;--muted:#667085;--border:#e4e7ec;--primary:#2563eb;--primary-dark:#1d4ed8;--success:#15803d;--dark:#101828;--tile:#eaf1ff;--glow:rgba(37,99,235,.09);--nav:rgba(255,255,255,.94);--shadow:0 10px 30px rgba(16,24,40,.07);--radius:14px}
-[data-theme=dark]{--bg:#0b1220;--surface:#111a2e;--soft:#1a2540;--text:#e6ecf7;--text2:#c3cddf;--muted:#98a2b3;--border:#243049;--primary:#5b8cff;--primary-dark:#7aa2ff;--success:#4ade80;--dark:#0f1b36;--tile:#18284d;--glow:rgba(91,140,255,.14);--nav:rgba(11,18,32,.92);--shadow:0 10px 30px rgba(0,0,0,.35)}
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
-a{color:inherit;text-decoration:none}
-.container{width:min(1120px,92%);margin:auto}
-.ic{color:var(--primary);margin-right:8px;font-size:1.15em;vertical-align:-.2em}
-:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
-/* NAV */
-nav{position:sticky;top:0;z-index:1000;background:var(--nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-#bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--primary),#06b6d4)}
-.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-size:20px;font-weight:800}.logo span{color:var(--primary)}
-.nav-links{display:flex;gap:25px;list-style:none;font-size:14px;font-weight:600;color:var(--text2)}
-.nav-links a{padding:4px 0;border-bottom:2px solid transparent;transition:.2s}
-.nav-links a:hover,.nav-links a.active{color:var(--primary);border-color:var(--primary)}
-.nav-tools{display:flex;gap:8px}
-.icon-btn{width:38px;height:38px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:18px;display:grid;place-items:center;transition:.2s}
-.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
-#menu{display:none}
-/* HERO */
-.hero{padding:100px 0 80px;position:relative;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;animation:float 14s ease-in-out infinite alternate}
-.b1{width:380px;height:380px;right:-80px;top:-80px;background:var(--glow)}
-.b2{width:300px;height:300px;left:-100px;bottom:-120px;background:rgba(6,182,212,.12);animation-delay:-6s}
-@keyframes float{to{transform:translate(-40px,40px) scale(1.15)}}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.5fr 1fr;gap:60px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;padding:6px 12px;border-radius:30px;background:var(--tile);color:var(--primary);font-size:13px;font-weight:700;margin-bottom:20px}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:8px;animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,.2)}}
-.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
-.hero h1 span{background:linear-gradient(90deg,var(--primary),#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h2{font-size:23px;font-weight:600;color:var(--text2);margin-bottom:18px;min-height:36px}
-#type{font-family:"Fira Code",monospace;font-size:20px;color:var(--primary)}
-.cursor{display:inline-block;width:2px;height:1.1em;background:var(--primary);margin-left:3px;vertical-align:-.2em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.hero p{max-width:690px;color:var(--muted);font-size:17px;line-height:1.8}
-.hero-buttons{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:8px;font-size:14px;font-weight:700;border:1px solid var(--border);background:var(--surface);transition:.25s}
-.btn .ic{color:inherit;margin-right:8px}
-.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
-.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
-.btn-secondary:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
-.stats{display:flex;gap:36px;margin-top:38px;flex-wrap:wrap}
-.stat b{display:block;font-size:30px;line-height:1.1;letter-spacing:-1px}
-.stat span{font-size:13px;color:var(--muted)}
-.qa-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
-.qa-card h3{font-size:18px;margin-bottom:20px}
-.qa-item{margin-bottom:18px}.qa-item:last-child{margin-bottom:0}
-.qa-label{display:flex;justify-content:space-between;margin-bottom:7px;font-size:13px;font-weight:600}
-.progress{height:7px;background:var(--soft);border-radius:20px;overflow:hidden}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),#06b6d4);border-radius:inherit;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
-/* SECTIONS */
-section{padding:85px 0}
-.section-heading{margin-bottom:45px}
-.section-heading span{color:var(--primary);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
-.section-heading h2{margin-top:7px;font-size:34px;letter-spacing:-.7px}
-.section-heading p{margin-top:10px;color:var(--muted);max-width:700px}
-.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
-.card,.skill-card,.project,.coverage,.cert{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s,background .3s}
-.card{box-shadow:var(--shadow)}
-.spot:hover{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 65%),var(--surface);border-color:var(--primary)}
-.card h3{margin-bottom:12px;font-size:19px}.card p{color:var(--muted)}
-.focus-list{list-style:none}
-.focus-list li{padding:10px 0;border-bottom:1px solid var(--border);color:var(--text2);font-size:14px}
-.focus-list li:last-child{border-bottom:0}
-.focus-list .ic{color:var(--success)}
-/* TIMELINE */
-.timeline{position:relative;margin-left:12px}
-.timeline::before{content:"";position:absolute;left:7px;top:5px;bottom:5px;width:2px;background:var(--border)}
-.timeline-item{position:relative;padding-left:38px;margin-bottom:42px}
-.timeline-dot{position:absolute;left:0;top:5px;width:16px;height:16px;background:var(--primary);border:3px solid var(--bg);border-radius:50%;box-shadow:0 0 0 2px var(--primary)}
-.timeline-item:first-child .timeline-dot{animation:ring 2.2s infinite}
-@keyframes ring{50%{box-shadow:0 0 0 7px var(--glow),0 0 0 2px var(--primary)}}
-.timeline-item h3{font-size:21px}
-.timeline-meta{color:var(--primary);font-size:14px;font-weight:700;margin:4px 0 12px}
-.timeline-meta .ic{margin-right:4px}
-.timeline-item ul{padding-left:18px;color:var(--muted)}.timeline-item li{margin-bottom:7px}
-/* GRIDS */
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.coverage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.projects,.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.skill-card,.coverage,.cert{padding:23px}.cert{display:flex;gap:14px;align-items:flex-start}
-.skill-card:hover,.project:hover,.coverage:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.skill-card h3{font-size:16px;margin-bottom:10px}.skill-card p{color:var(--muted);font-size:14px}
-.tile{display:block;padding:9px;font-size:20px;background:var(--tile);border-radius:10px;margin:0 0 12px;width:max-content}
-.project h3{margin-bottom:8px;font-size:19px}.project p{color:var(--muted);font-size:14px}
-.project-number{font-size:12px;color:var(--primary);font-weight:800;margin-bottom:10px}
-.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
-.tag{display:inline-flex;align-items:center;padding:5px 9px;background:var(--soft);color:var(--text2);border-radius:6px;font-size:11px;font-weight:700}
-.tag .ic{margin-right:5px;font-size:13px}
-.coverage strong{display:block;font-size:16px;margin-bottom:5px}.coverage span{color:var(--muted);font-size:13px}
-.cert h3{font-size:16px;margin-bottom:4px}.cert p{color:var(--muted);font-size:13px}
-.cert .ic{margin:0;font-size:26px;color:#f59e0b}
-/* CONTACT */
-.contact-box{background:var(--dark);color:#fff;border-radius:18px;padding:50px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.contact-box h2{font-size:30px;margin-bottom:10px}.contact-box p{color:#98a2b3}
-.contact-links{display:flex;gap:10px;flex-wrap:wrap}
-.contact-links a{display:inline-flex;align-items:center;padding:10px 15px;border:1px solid #344054;border-radius:7px;color:#f2f4f7;font-size:13px;transition:.2s}
-.contact-links .ic{color:inherit;margin-right:7px}
-.contact-links a:hover{border-color:#84adff;color:#84adff;transform:translateY(-2px)}
-footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
-#topButton{position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;background:var(--primary);color:#fff;border:0;box-shadow:var(--shadow);transform:translateY(10px)}
-#topButton.show{opacity:1;pointer-events:auto;transform:none}
-.marquee{overflow:hidden;margin-bottom:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:12px;width:max-content;animation:scroll 45s linear infinite}.marquee:hover .track{animation-play-state:paused}
-@keyframes scroll{to{transform:translateX(-50%)}}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-.chip{display:inline-flex;align-items:center;padding:9px 15px;border-radius:30px;background:var(--surface);border:1px solid var(--border);font-weight:700;font-size:13px;white-space:nowrap}
-.flow{display:flex;gap:22px;flex-wrap:wrap}
-.step{flex:1 1 120px;position:relative;text-align:center;padding:16px 10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:13px;font-weight:700;animation:lit var(--t,8s) infinite;animation-delay:calc(var(--i,0)*var(--g,1.3s))}
-.step .ic{display:block;margin:0 auto 8px;font-size:26px}
-.step:not(:last-child)::after{content:"›";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--primary);font-size:24px;font-weight:800}
-@keyframes lit{0%,14%{border-color:var(--primary);background:var(--tile);box-shadow:0 0 0 4px var(--glow)}22%,100%{border-color:var(--border);background:var(--surface);box-shadow:none}}
-.sub{color:var(--muted);font-size:14px;margin:-8px 0 22px;max-width:760px}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:850px){
-#menu{display:grid}
-.nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 4%}
-.nav-links.open{display:flex}.nav-links a{display:block;padding:12px 0}
-.hero{padding:70px 0}.hero-grid,.about-grid,.projects,.cert-grid{grid-template-columns:1fr}
-.skills-grid,.coverage-grid{grid-template-columns:repeat(2,1fr)}
-.contact-box{flex-direction:column;align-items:flex-start;padding:35px}}
-@media(max-width:550px){.skills-grid,.coverage-grid{grid-template-columns:1fr}.hero h1{font-size:44px}section{padding:65px 0}.contact-box{padding:28px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-</style>
-</head>
-<body>
+<div align="center">
 
-<nav>
-<div class="container nav-inner">
-<a href="#home" class="logo">Rohit<span>.</span></a>
-<ul class="nav-links" id="links">
-<li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#payments">Payments</a></li><li><a href="#projects">Projects</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
-</ul>
-<div class="nav-tools">
-<button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme"><iconify-icon icon="lucide:moon"></iconify-icon></button>
-<button class="icon-btn" id="menu" title="Menu" aria-label="Menu"><iconify-icon icon="lucide:menu"></iconify-icon></button>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:0369A1,100:06B6D4&height=240&section=header&text=Rohit%20Kumar%20Gupta&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=QA%20Engineer%20%7C%20Automation%20%7C%20API%20%7C%20E-Commerce&descAlignY=58&descSize=18&animation=fadeIn" width="100%"/>
+
+<a href="https://github.com/RohitKumarGupta10">
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=900&color=06B6D4&center=true&vCenter=true&width=760&height=45&lines=Quality+Assurance+%7C+Automation+%7C+API+Testing;E-Commerce+and+Payment+Gateway+Validation;Salesforce+and+Enterprise+Integration+Testing;Delivering+Release+Quality+End+to+End" alt="Typing animation"/>
+</a>
+
+<p>
+<a href="https://www.linkedin.com/in/rohitkumargupta10/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+<a href="https://rohit-resume-three.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-0369A1?style=for-the-badge&logo=googlechrome&logoColor=white"/></a>
+<a href="mailto:rohitkumargupta1007@gmail.com"><img src="https://img.shields.io/badge/Email-334155?style=for-the-badge&logo=gmail&logoColor=white"/></a>
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/Company-Quick%20Heal%20Technologies-0369A1?style=for-the-badge&labelColor=0F172A"/>
+<img src="https://img.shields.io/badge/Role-QA%20Engineer%20I-0EA5E9?style=for-the-badge&labelColor=0F172A"/>
+<img src="https://img.shields.io/badge/Location-Pune%2C%20India-06B6D4?style=for-the-badge&labelColor=0F172A"/>
+</p>
+
 </div>
+
+## Profile
+
+QA Engineer with 1.5+ years of experience in functional, UI, API, performance and UAT testing of e-commerce, payment and Salesforce-integrated web applications for Retail and Enterprise platforms. I own end-to-end QA and UAT across the India, US, Global, Seqrite and Guardian websites at Quick Heal Technologies, and I build Playwright and Python automation to make releases faster and more reliable.
+
+<div align="center">
+
+| 1.5+ | 5 | 7+ | 9.04 |
+|:---:|:---:|:---:|:---:|
+| **Years of QA experience** | **Payment gateways tested** | **Salesforce lead forms validated** | **B.Tech CGPA** |
+
 </div>
-<div id="bar"></div>
-</nav>
 
-<header class="hero" id="home">
-<div class="blob b1"></div><div class="blob b2"></div>
-<div class="container hero-grid">
-<div>
-<span class="eyebrow">QA ENGINEER I</span>
-<h1>Rohit Kumar<br/><span>Gupta</span></h1>
-<h2><span id="type"></span><span class="cursor"></span></h2>
-<p>QA Engineer specializing in web application testing, API validation, test automation, e-commerce workflows, CRM integrations, payment systems and performance testing. Experienced in validating business-critical applications across Retail and Enterprise platforms.</p>
-<div class="hero-buttons">
-<a href="https://github.com/RohitKumarGupta10" target="_blank" rel="noopener" class="btn btn-primary" data-i="simple-icons:github">GitHub</a>
-<a href="https://www.linkedin.com/in/rohitkumargupta10/" target="_blank" rel="noopener" class="btn btn-secondary" data-i="mdi:linkedin">LinkedIn</a>
-<a href="mailto:rohitkumargupta1007@gmail.com" class="btn btn-secondary" data-i="lucide:mail">Contact Me</a>
+## Core Expertise
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="https://img.icons8.com/fluency/64/test-passed.png" width="40"/><br><b>Testing</b><br><sub>Functional • Regression<br>Integration • UAT • E2E</sub></td>
+<td align="center" width="25%"><img src="https://img.icons8.com/fluency/64/api.png" width="40"/><br><b>API</b><br><sub>REST • Postman<br>JSON Validation</sub></td>
+<td align="center" width="25%"><img src="https://img.icons8.com/fluency/64/robot-2.png" width="40"/><br><b>Automation</b><br><sub>Playwright • Selenium<br>Python</sub></td>
+<td align="center" width="25%"><img src="https://img.icons8.com/fluency/64/speed.png" width="40"/><br><b>Performance</b><br><sub>JMeter • Lighthouse<br>PageSpeed</sub></td>
+</tr>
+</table>
+
 </div>
-<div class="stats">
-<div class="stat"><b data-n="1.5" data-d="1" data-s="+">0</b><span>Years experience</span></div>
-<div class="stat"><b data-n="5">0</b><span>Payment gateways</span></div>
-<div class="stat"><b data-n="9">0</b><span>Certifications</span></div>
-<div class="stat"><b data-n="9.04" data-d="2">0</b><span>CGPA</span></div>
+
+## Technical Stack
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white"/>
+<img src="https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white"/>
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white"/>
+<img src="https://img.shields.io/badge/JMeter-D22128?style=for-the-badge&logo=apachejmeter&logoColor=white"/>
+<img src="https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white"/>
+<img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
+<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"/>
+<img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white"/>
+<img src="https://img.shields.io/badge/Chrome%20DevTools-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white"/>
+<img src="https://img.shields.io/badge/Lighthouse-F44B21?style=for-the-badge&logo=lighthouse&logoColor=white"/>
+<img src="https://img.shields.io/badge/Magento%202-EE672F?style=for-the-badge&logo=magento&logoColor=white"/>
+<img src="https://img.shields.io/badge/Salesforce-00A1E0?style=for-the-badge&logo=salesforce&logoColor=white"/>
+<img src="https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white"/>
+<img src="https://img.shields.io/badge/SAP-0FAAFF?style=for-the-badge&logo=sap&logoColor=white"/>
+<img src="https://img.shields.io/badge/Confluence-172B4D?style=for-the-badge&logo=confluence&logoColor=white"/>
+<img src="https://img.shields.io/badge/BrowserStack-E6761A?style=for-the-badge&logo=browserstack&logoColor=white"/>
+
 </div>
+
+## Professional Experience
+
+<div align="center">
+
+| Period | Role | Focus Areas |
+|:---:|:---:|:---|
+| **Jun 2026 – Present** | **QA Engineer I**<br>Quick Heal Technologies Ltd | Magento 2 • Payments • Salesforce • Playwright |
+| **Jun 2025 – Jun 2026** | **QA Intern**<br>Quick Heal Technologies Ltd | Website Revamp • Postman • JMeter • UAT |
+| **Apr 2023 – May 2023** | **Web Development Intern**<br>PHN Technology Pvt Ltd | HTML • CSS • JavaScript |
+
 </div>
-<div class="qa-card">
-<h3 data-i="lucide:activity">QA Capability</h3>
-<div class="qa-item"><div class="qa-label"><span>Manual &amp; Functional Testing</span><span data-n="95" data-s="%">0%</span></div><div class="progress"><span data-w="95"></span></div></div>
-<div class="qa-item"><div class="qa-label"><span>API Testing</span><span data-n="90" data-s="%">0%</span></div><div class="progress"><span data-w="90"></span></div></div>
-<div class="qa-item"><div class="qa-label"><span>Web &amp; E-commerce Testing</span><span data-n="95" data-s="%">0%</span></div><div class="progress"><span data-w="95"></span></div></div>
-<div class="qa-item"><div class="qa-label"><span>Test Automation</span><span data-n="80" data-s="%">0%</span></div><div class="progress"><span data-w="80"></span></div></div>
-<div class="qa-item"><div class="qa-label"><span>Performance Testing</span><span data-n="75" data-s="%">0%</span></div><div class="progress"><span data-w="75"></span></div></div>
+
+<details>
+<summary><b>Key Highlights</b></summary>
+
+<br>
+
+- Promoted from intern to QA Engineer I after one year
+- Led QA for the PhonePe go-live via Comviva and verified a payment-gateway fallback during a live outage
+- Tested five payment gateways across success, failure, cancel, timeout, UPI, auto-renewal and reconciliation scenarios
+- Validated Web-to-Salesforce lead integration across 7+ forms and built a Sales Cloud dashboard with 3 reports
+- Co-built a PageSpeed automation script covering 5 websites and 9 metrics, and a 5-minute checkout monitor with failure email alerts
+- SQL data validation, Postman API testing and Jira defect management
+
+</details>
+
+## Payment Gateway Testing
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/PhonePe-5F259F?style=for-the-badge&logo=phonepe&logoColor=white"/>
+<img src="https://img.shields.io/badge/Razorpay-0C2451?style=for-the-badge&logo=razorpay&logoColor=white"/>
+<img src="https://img.shields.io/badge/Comviva-0F766E?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white"/>
+<img src="https://img.shields.io/badge/Adyen-0ABF53?style=for-the-badge&logo=adyen&logoColor=white"/>
+
+<br><br>
+
+| Scenario | Coverage |
+|:---|:---|
+| Success and failure | Payment status, error handling and order state |
+| Cancellation and timeout | Retry behaviour and failure recovery |
+| Redirect and UPI | Gateway-to-application flow, QR and UPI payments |
+| Renewal and auto-renewal | Subscription flows and recurring payment processing |
+| Reconciliation | Order ID, transaction ID and amount matching |
+
 </div>
+
+## Enterprise Integration Flow
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0369A1','primaryTextColor':'#ffffff','primaryBorderColor':'#06B6D4','lineColor':'#06B6D4','fontSize':'14px'}}}%%
+flowchart LR
+    A[Web Form] --> B[API]
+    B --> C[Field Mapping]
+    C --> D[Salesforce Lead]
+    D --> E[Sales Cloud Dashboard]
+```
+
+## QA Lifecycle
+
+<div align="center">
+
+`Requirement` → `Test Design` → `Execution` → `API Validation` → `Defect Analysis` → `Retest` → `Regression` → `UAT` → `Release`
+
 </div>
-</header>
 
-<section id="about"><div class="container">
-<div class="section-heading"><span>Profile</span><h2 data-i="lucide:user-round">About Me</h2><p>Quality-focused engineer with hands-on experience across the complete software testing lifecycle.</p></div>
-<div class="about-grid">
-<div class="card">
-<h3 data-i="lucide:shield-check">Quality Assurance Focus</h3>
-<p>I work across functional, regression, integration, API, compatibility, UAT, performance and release validation. My testing approach focuses on identifying functional defects, data issues, integration failures and real-world edge cases before production release.</p><br/>
-<p>My current work includes Magento 2 e-commerce platforms, WordPress enterprise websites, Salesforce integrations, payment gateways and automated QA workflows.</p>
+## Selected Projects
+
+<div align="center">
+
+| Project | Stack | Description |
+|:---|:---|:---|
+| **PageSpeed Monitor** | Python • Selenium • GitHub Actions | Checks mobile and desktop PageSpeed scores for multiple websites on a schedule and generates Excel reports |
+| **AI Website Uptime Agent** | Activepieces • AI Agents | Monitors websites and flags downtime automatically, replacing manual checks |
+| **VitaClinic** | HTML • CSS • JavaScript • Firebase • Razorpay • Jitsi Meet | Telemedicine platform (final-year project); tested authentication, booking, payments, video consultation and prescriptions |
+
 </div>
-<div class="card">
-<h3 data-i="lucide:target">Core Focus Areas</h3>
-<ul class="focus-list">
-<li data-i="lucide:globe">Web Application Testing</li>
-<li data-i="lucide:plug">API &amp; Integration Testing</li>
-<li data-i="lucide:shopping-cart">E-commerce &amp; Checkout Testing</li>
-<li data-i="lucide:credit-card">Payment Gateway Testing</li>
-<li data-i="simple-icons:salesforce">Salesforce &amp; CRM Testing</li>
-<li data-i="lucide:repeat">Automation &amp; Regression Testing</li>
-<li data-i="lucide:gauge">Performance Testing</li>
-<li data-i="lucide:rocket">UAT &amp; Production Validation</li>
-</ul>
+
+## AI in Quality Engineering
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/AI%20Agents-475569?style=for-the-badge&logo=openai&logoColor=white"/>
+<img src="https://img.shields.io/badge/GitHub%20Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white"/>
+<img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white"/>
+<img src="https://img.shields.io/badge/Activepieces-4F46E5?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/MCP-334155?style=for-the-badge"/>
+
+<p>Test Generation → Scenario Analysis → Test Data → Workflow Automation → Defect Analysis → Reporting</p>
+
 </div>
+
+## Achievements
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Innovation%20Award-Q2%20FY%202026--27-0369A1?style=for-the-badge&labelColor=0F172A"/>
+<img src="https://img.shields.io/badge/Winner-Hackathon%20%23Tech25-0EA5E9?style=for-the-badge&labelColor=0F172A"/>
+<img src="https://img.shields.io/badge/Runner--up-Tech%20Expo%20%23Tech25-06B6D4?style=for-the-badge&labelColor=0F172A"/>
+<img src="https://img.shields.io/badge/Top%2010-Smart%20India%20Hackathon%202025-334155?style=for-the-badge&labelColor=0F172A"/>
+<img src="https://img.shields.io/badge/AIR%2046-Coding%20Ninjas%20Codethon-475569?style=for-the-badge&labelColor=0F172A"/>
+<img src="https://img.shields.io/badge/Silver%20Medal-National%20Science%20Olympiad-64748B?style=for-the-badge&labelColor=0F172A"/>
+
 </div>
-</div></section>
 
-<section id="experience"><div class="container">
-<div class="section-heading"><span>Career</span><h2 data-i="lucide:briefcase-business">Professional Experience</h2></div>
-<div class="timeline">
-<div class="timeline-item reveal"><div class="timeline-dot"></div>
-<h3>QA Engineer I</h3>
-<div class="timeline-meta"><span data-i="lucide:building-2">Quick Heal Technologies Ltd</span> · <span data-i="lucide:calendar">Jun 2026 – Present</span> · <span data-i="lucide:map-pin">Pune</span></div>
-<ul>
-<li>Test Magento 2 based e-commerce and CRM-integrated web applications across Quick Heal Retail and Seqrite Enterprise platforms.</li>
-<li>Promoted from intern after one year; own end-to-end QA and UAT across the India, US, Global, Seqrite and Guardian sites.</li>
-<li>Led QA for the PhonePe go-live via Comviva, and verified the Comviva fallback that processed 12 transactions (Rs. 22,670) during a 50-minute Razorpay outage.</li>
-<li>Validated Salesforce lead integration across 7+ forms using Postman, reporting duplicate-lead and missing-data defects, and built a Sales Cloud dashboard with 3 reports.</li>
-<li>Co-built a PageSpeed automation script covering 5 websites and 9 metrics, and a 5-minute checkout monitor that emails on failure.</li>
-<li>Perform Functional, Regression, Integration, System, UAT, API, Compatibility, Performance and security-focused testing.</li>
-<li>Validate product selection, variants, pricing, cart, checkout, payment processing, order creation, renewals and auto-renewal workflows.</li>
-<li>Test PhonePe, Razorpay, Comviva, Stripe and Adyen payment workflows including successful, failed, cancelled, retry, timeout and recurring payment scenarios.</li>
-<li>Perform REST API testing using Postman and validate authentication, tokens, JSON payloads, status codes, transactions and application data.</li>
-<li>Validate merchant order IDs, transaction IDs, payment status, amount mapping and order reconciliation, and test Comviva Fresh Purchase, Renewal and Auto-Renewal with recurring payment and notification processing.</li>
-<li>Validate Seqrite WordPress lead-generation workflows and Web-to-Salesforce integrations including field mapping, synchronization and Salesforce dashboards.</li>
-<li>Use SQL for application and business-data validation and test Salesforce Sales Cloud dashboards for Retail and Enterprise applications.</li>
-<li>Create Playwright automation scripts for critical web regression scenarios and perform performance testing using JMeter.</li>
-<li>Investigate defects using browser DevTools, network requests, console logs, Lighthouse reports and API responses and manage the complete defect lifecycle through Jira, supporting UAT, production verification and release validation.</li>
-</ul></div>
-<div class="timeline-item reveal"><div class="timeline-dot"></div>
-<h3>QA Intern</h3>
-<div class="timeline-meta"><span data-i="lucide:building-2">Quick Heal Technologies Ltd</span> · <span data-i="lucide:calendar">Jun 2025 – Jun 2026</span> · <span data-i="lucide:map-pin">Pune</span></div>
-<ul>
-<li>Supported QA for Magento 2 website revamp projects covering Functional, Regression, Integration, System and Compatibility Testing.</li>
-<li>Tested product pages, variants, pricing, cart, checkout, payment and order workflows across desktop and mobile browsers.</li>
-<li>Created Playwright automation scripts and performed API testing using Postman.</li>
-<li>Performed JMeter load testing and analyzed application response times and API behavior.</li>
-<li>Executed UAT and production validation, verified fixes and performed regression testing for releases.</li>
-<li>Investigated issues using browser Developer Tools, network requests and API responses, reported defects, retested fixes and supported release validation.</li>
-</ul></div>
-<div class="timeline-item reveal"><div class="timeline-dot"></div>
-<h3>Web Development Intern</h3>
-<div class="timeline-meta"><span data-i="lucide:building-2">PHN Technology Pvt Ltd</span> · <span data-i="lucide:calendar">Apr 2023 – May 2023</span> · <span data-i="lucide:map-pin">Pune</span></div>
-<ul><li>Built a restaurant registration form, an engineering college website, an e-commerce earbuds website and a Google Developers Club landing page.</li></ul></div>
+## Certifications
+
+<div align="center">
+
+| Certification | Issuer | Year |
+|:---|:---|:---:|
+| Software Testing Fundamentals and Methodologies | Microsoft | 2026 |
+| Introduction to Playwright | TestAutomationU | 2026 |
+| GitHub Foundation | GitHub | 2025 |
+| Agile Scrum Master | Simplilearn | 2025 |
+| Oracle Cloud Infrastructure Foundations Associate | Oracle | – |
+| Cybersecurity Fundamentals | – | – |
+| Accenture Developer Certificate | Accenture | – |
+| Git Course | Udemy | – |
+| Front-End Development | Meta | – |
+
 </div>
-</div></section>
 
-<section><div class="container">
-<div class="section-heading"><span>Testing Expertise</span><h2 data-i="lucide:layers">QA Coverage</h2></div>
-<div class="coverage-grid">
-<div class="coverage reveal"><strong data-i="lucide:circle-check">Functional</strong><span>Requirement and feature validation</span></div>
-<div class="coverage reveal"><strong data-i="lucide:refresh-cw">Regression</strong><span>Release and change validation</span></div>
-<div class="coverage reveal"><strong data-i="lucide:plug">API</strong><span>REST API and data validation</span></div>
-<div class="coverage reveal"><strong data-i="lucide:blocks">Integration</strong><span>Application and system integrations</span></div>
-<div class="coverage reveal"><strong data-i="lucide:shopping-cart">E-commerce</strong><span>Magento, cart and checkout</span></div>
-<div class="coverage reveal"><strong data-i="lucide:credit-card">Payments</strong><span>Gateway and transaction flows</span></div>
-<div class="coverage reveal"><strong data-i="lucide:gauge">Performance</strong><span>JMeter and response analysis</span></div>
-<div class="coverage reveal"><strong data-i="lucide:rocket">UAT</strong><span>Business and production validation</span></div>
+## Education and Publication
+
+<div align="center">
+
+| | |
+|:---|:---|
+| **Education** | B.Tech in Computer Science and Engineering (Software Engineering), Ajeenkya DY Patil University, Pune, 2022 to 2026, CGPA 9.04 |
+| **Publication** | *Telemedicine in Global Healthcare: A Comprehensive Survey on Patient Outcomes, Accessibility, and Implementation Challenges* |
+
 </div>
-</div></section>
 
-<section id="skills"><div class="container">
-<div class="section-heading"><span>Technical Stack</span><h2 data-i="lucide:wrench">Skills &amp; Tools</h2></div>
-<div class="marquee reveal"><div class="track" id="track"><span class="chip" data-i="simple-icons:playwright">Playwright</span><span class="chip" data-i="simple-icons:selenium">Selenium</span><span class="chip" data-i="simple-icons:python">Python</span><span class="chip" data-i="simple-icons:postman">Postman</span><span class="chip" data-i="simple-icons:apachejmeter">JMeter</span><span class="chip" data-i="simple-icons:jira">Jira</span><span class="chip" data-i="simple-icons:git">Git</span><span class="chip" data-i="simple-icons:githubactions">GitHub Actions</span><span class="chip" data-i="lucide:database">SQL</span><span class="chip" data-i="simple-icons:googlechrome">Chrome DevTools</span><span class="chip" data-i="simple-icons:lighthouse">Lighthouse</span><span class="chip" data-i="simple-icons:magento">Magento 2</span><span class="chip" data-i="simple-icons:wordpress">WordPress</span><span class="chip" data-i="simple-icons:salesforce">Salesforce</span><span class="chip" data-i="simple-icons:stripe">Stripe</span><span class="chip" data-i="simple-icons:razorpay">Razorpay</span><span class="chip" data-i="simple-icons:githubcopilot">Copilot</span><span class="chip" data-i="simple-icons:n8n">n8n</span></div></div>
-<div class="skills-grid">
-<div class="skill-card tile-wrap reveal"><span class="tile" data-i="lucide:flask-conical"></span><h3>Testing</h3><p>Manual, Functional, Regression, Integration, System, UAT, Exploratory, Compatibility and Web Testing.</p></div>
-<div class="skill-card tile-wrap reveal"><span class="tile" data-i="simple-icons:playwright"></span><h3>Automation</h3><p>Playwright, Selenium, Python, browser automation, regression automation and GitHub Actions.</p></div>
-<div class="skill-card tile-wrap reveal"><span class="tile" data-i="simple-icons:postman"></span><h3>API Testing</h3><p>Postman, REST APIs, JSON validation, authentication, tokens, status codes and request/response validation.</p></div>
-<div class="skill-card tile-wrap reveal"><span class="tile" data-i="simple-icons:apachejmeter"></span><h3>Performance</h3><p>JMeter, load testing, response-time analysis, Lighthouse and browser network analysis.</p></div>
-<div class="skill-card tile-wrap reveal"><span class="tile" data-i="simple-icons:magento"></span><h3>E-commerce</h3><p>Magento 2, product variants, pricing, cart, checkout, orders, renewals and auto-renewal workflows.</p></div>
-<div class="skill-card tile-wrap reveal"><span class="tile" data-i="simple-icons:salesforce"></span><h3>CRM &amp; Enterprise</h3><p>Salesforce Sales Cloud, CRM testing, lead integrations, WordPress and enterprise web applications.</p></div>
-<div class="skill-card tile-wrap reveal"><span class="tile" data-i="lucide:credit-card"></span><h3>Payment Testing</h3><p>PhonePe, Razorpay, Comviva, Stripe and Adyen payment and recurring payment workflows.</p></div>
-<div class="skill-card tile-wrap reveal"><span class="tile" data-i="lucide:database"></span><h3>Database</h3><p>SQL, data validation, field mapping and application-to-database verification.</p></div>
-<div class="skill-card tile-wrap reveal"><span class="tile" data-i="simple-icons:jira"></span><h3>QA Tools</h3><p>Jira, Git, GitHub Actions, Chrome DevTools, Lighthouse and Postman.</p></div>
+## GitHub Snapshot
+
+<div align="center">
+
+<img height="150" src="https://github-readme-stats.vercel.app/api?username=RohitKumarGupta10&show_icons=true&hide_border=true&hide_rank=true&bg_color=0F172A&title_color=06B6D4&icon_color=0EA5E9&text_color=E2E8F0&custom_title=GitHub%20Snapshot"/>
+<img height="150" src="https://streak-stats.demolab.com?user=RohitKumarGupta10&hide_border=true&background=0F172A&ring=06B6D4&fire=0EA5E9&currStreakLabel=06B6D4&currStreakNum=E2E8F0&sideNums=E2E8F0&sideLabels=94A3B8&dates=94A3B8"/>
+
 </div>
-</div></section>
 
-<section id="payments"><div class="container">
-<div class="section-heading"><span>Payments</span><h2 data-i="lucide:credit-card">Payment Gateway Testing</h2><p>Five gateways validated end to end, from initiation to reconciliation.</p></div>
-<div class="chips reveal"><span class="chip" data-i="simple-icons:phonepe">PhonePe</span><span class="chip" data-i="simple-icons:razorpay">Razorpay</span><span class="chip" data-i="lucide:smartphone">Comviva</span><span class="chip" data-i="simple-icons:stripe">Stripe</span><span class="chip" data-i="simple-icons:adyen">Adyen</span></div>
-<div class="coverage-grid"><div class="coverage reveal"><strong data-i="lucide:play">Payment Initiation</strong><span>Request, amount and transaction data</span></div><div class="coverage reveal"><strong data-i="lucide:circle-check">Success</strong><span>Payment status and order creation</span></div><div class="coverage reveal"><strong data-i="lucide:circle-x">Failure</strong><span>Error handling and state validation</span></div><div class="coverage reveal"><strong data-i="lucide:ban">Cancellation</strong><span>Payment state and order behaviour</span></div><div class="coverage reveal"><strong data-i="lucide:timer">Timeout</strong><span>Retry and failure handling</span></div><div class="coverage reveal"><strong data-i="lucide:shuffle">Redirect</strong><span>Gateway to application flow</span></div><div class="coverage reveal"><strong data-i="lucide:qr-code">UPI</strong><span>QR and UPI payment scenarios</span></div><div class="coverage reveal"><strong data-i="lucide:refresh-cw">Renewal</strong><span>Existing subscription and payment flow</span></div><div class="coverage reveal"><strong data-i="lucide:repeat">Auto-Renewal</strong><span>Recurring payment processing</span></div><div class="coverage reveal"><strong data-i="lucide:receipt">Reconciliation</strong><span>Transaction and order matching</span></div></div>
-</div></section>
+## Contact
 
-<section id="enterprise"><div class="container">
-<div class="section-heading"><span>Enterprise</span><h2 data-i="simple-icons:salesforce">Salesforce &amp; Enterprise QA</h2><p>Validating the path from website lead to CRM dashboard.</p></div>
-<div class="chips reveal"><span class="chip" data-i="simple-icons:salesforce">Salesforce Sales Cloud</span><span class="chip" data-i="simple-icons:wordpress">WordPress (Seqrite)</span><span class="chip" data-i="simple-icons:magento">Magento 2</span></div>
-<div class="flow reveal" style="--t:8s;--g:1.3s"><div class="step" data-i="lucide:globe">Web Form</div><div class="step" data-i="lucide:plug">API Layer</div><div class="step" data-i="lucide:columns-3">Field Mapping</div><div class="step" data-i="simple-icons:salesforce">Salesforce Lead</div><div class="step" data-i="lucide:layout-dashboard">Dashboard</div></div>
-<div class="tags reveal"><span class="tag" data-i="lucide:check">Lead Integration</span><span class="tag" data-i="lucide:check">API Validation</span><span class="tag" data-i="lucide:check">Data Synchronization</span><span class="tag" data-i="lucide:check">Field Mapping</span><span class="tag" data-i="lucide:check">Retail Workflows</span><span class="tag" data-i="lucide:check">Enterprise Workflows</span><span class="tag" data-i="lucide:check">Dashboard Validation</span><span class="tag" data-i="lucide:check">CRM Data Validation</span></div>
-</div></section>
+<div align="center">
 
-<section id="projects"><div class="container">
-<div class="section-heading"><span>Selected Work</span><h2 data-i="lucide:folder-kanban">Projects</h2></div>
-<div class="projects">
-<div class="project reveal"><div class="project-number">PROJECT 01</div><h3 data-i="lucide:gauge">PageSpeed Monitor</h3>
-<p>Python and Selenium based performance monitoring tool for checking mobile and desktop website performance with automated reporting.</p>
-<div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">GitHub Actions</span><span class="tag">Performance</span></div></div>
-<div class="project reveal"><div class="project-number">PROJECT 02</div><h3 data-i="lucide:stethoscope">VitaClinic</h3>
-<p>Virtual healthcare and telemedicine platform tested across authentication, appointment booking, Razorpay payments, video consultation and prescription workflows.</p>
-<div class="tags"><span class="tag">Functional Testing</span><span class="tag">Integration Testing</span><span class="tag">Razorpay</span><span class="tag">Firebase</span></div></div>
-<div class="project reveal"><div class="project-number">PROJECT 03</div><h3 data-i="lucide:bot">AI-Assisted QA Automation</h3>
-<p>Explored AI-assisted QA workflows for job matching, test scenario generation, automation workflows and structured quality analysis.</p>
-<div class="tags"><span class="tag">AI Agents</span><span class="tag">Activepieces</span><span class="tag">n8n</span><span class="tag">GitHub Actions</span></div></div>
-<div class="project reveal"><div class="project-number">PROJECT 04</div><h3 data-i="lucide:receipt">Payment &amp; Order Validation</h3>
-<p>End-to-end validation of payment and order workflows covering payment status, transaction data, order creation, failures, retries and recurring payment scenarios.</p>
-<div class="tags"><span class="tag">PhonePe</span><span class="tag">Razorpay</span><span class="tag">Comviva</span><span class="tag">Adyen</span></div></div>
-<div class="project reveal"><div class="project-number">PROJECT 05</div><h3 data-i="lucide:activity">AI Website Uptime Agent</h3>
-<p>AI agent built in Activepieces that monitors websites and flags downtime automatically, replacing manual checks.</p>
-<div class="tags"><span class="tag">Activepieces</span><span class="tag">AI Agents</span><span class="tag">Automation</span></div></div>
+Open to QA Engineer, Software Test Engineer and QA Automation opportunities.
+
+<a href="https://www.linkedin.com/in/rohitkumargupta10/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+<a href="mailto:rohitkumargupta1007@gmail.com"><img src="https://img.shields.io/badge/Email-334155?style=for-the-badge&logo=gmail&logoColor=white"/></a>
+<a href="https://rohit-resume-three.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-0369A1?style=for-the-badge&logo=googlechrome&logoColor=white"/></a>
+
 </div>
-</div></section>
 
-<section><div class="container">
-<div class="section-heading"><span>Modern QA</span><h2 data-i="lucide:sparkles">AI in Quality Engineering</h2></div>
-<div class="card reveal">
-<p>Exploring AI-assisted approaches to improve QA workflows, including test scenario generation, test analysis, job matching automation, workflow orchestration and quality validation.</p>
-<div class="tags"><span class="tag">AI Agents</span><span class="tag">Activepieces</span><span class="tag">n8n</span><span class="tag">GitHub Copilot</span><span class="tag">MCP Tools</span><span class="tag">AI-assisted Test Generation</span><span class="tag">Workflow Automation</span></div>
-<div class="flow" style="--t:9s;--g:1.3s;margin-top:24px"><div class="step" data-i="lucide:sparkles">Test Generation</div><div class="step" data-i="lucide:search-check">Scenario Analysis</div><div class="step" data-i="lucide:database">Test Data</div><div class="step" data-i="lucide:workflow">QA Workflows</div><div class="step" data-i="lucide:bug">Defect Analysis</div><div class="step" data-i="lucide:chart-line">Reporting</div></div>
-</div>
-</div></section>
-
-<section id="lifecycle"><div class="container">
-<div class="section-heading"><span>Process</span><h2 data-i="lucide:route">QA Lifecycle</h2><p>How I take a requirement through to a validated release.</p></div>
-<div class="flow reveal" style="--t:14s;--g:1.45s"><div class="step" data-i="lucide:file-text">Requirement</div><div class="step" data-i="lucide:pencil-ruler">Test Design</div><div class="step" data-i="lucide:play">Execution</div><div class="step" data-i="lucide:plug">API Validation</div><div class="step" data-i="lucide:bug">Defect Analysis</div><div class="step" data-i="lucide:refresh-cw">Retesting</div><div class="step" data-i="lucide:repeat">Regression</div><div class="step" data-i="lucide:users">UAT</div><div class="step" data-i="lucide:rocket">Release Validation</div></div>
-</div></section>
-
-<section id="achievements"><div class="container">
-<div class="section-heading"><span>Recognition</span><h2 data-i="lucide:trophy">Achievements</h2></div>
-<div class="cert-grid">
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:trophy"></iconify-icon><div><h3>Innovation Award</h3><p>Quick Heal · Q2 FY 2026–27</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:trophy"></iconify-icon><div><h3>Winner, Hackathon #Tech25</h3><p>Quick Heal</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:medal"></iconify-icon><div><h3>Runner-up, Tech Expo #Tech25</h3><p>Quick Heal</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:medal"></iconify-icon><div><h3>Top 10 at college level</h3><p>Smart India Hackathon 2025</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:medal"></iconify-icon><div><h3>AIR 46</h3><p>Coding Ninjas Codethon</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:medal"></iconify-icon><div><h3>Silver Medal</h3><p>National Science Olympiad</p></div></div>
-</div>
-</div></section>
-
-<section id="certifications"><div class="container">
-<div class="section-heading"><span>Learning</span><h2 data-i="lucide:award">Certifications</h2></div>
-<div class="cert-grid">
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:award"></iconify-icon><div><h3>Software Testing Fundamentals and Methodologies</h3><p>Microsoft · 2026</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:award"></iconify-icon><div><h3>Introduction to Playwright</h3><p>TestAutomationU · 2026</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:award"></iconify-icon><div><h3>Agile Scrum Master Certification</h3><p>Simplilearn · 2025</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:award"></iconify-icon><div><h3>GitHub Foundation Certification</h3><p>GitHub · 2025</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:award"></iconify-icon><div><h3>Oracle Cloud Infrastructure Foundations Associate</h3><p>Oracle</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:award"></iconify-icon><div><h3>Cybersecurity Fundamentals</h3><p>Certificate</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:award"></iconify-icon><div><h3>Accenture Developer Certificate</h3><p>Accenture</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:award"></iconify-icon><div><h3>Git Course</h3><p>Udemy</p></div></div>
-<div class="cert reveal"><iconify-icon class="ic" icon="lucide:award"></iconify-icon><div><h3>Front-End Development</h3><p>Meta</p></div></div>
-</div>
-</div></section>
-
-<section><div class="container">
-<div class="section-heading"><span>Education</span><h2 data-i="lucide:graduation-cap">Academic Background</h2></div>
-<div class="card reveal">
-<h3>B.Tech in Computer Science &amp; Engineering</h3>
-<p>Ajeenkya DY Patil University, Pune</p>
-<p style="margin-top:6px">Software Engineering · 2026 · CGPA 9.04</p>
-</div>
-<div class="card reveal" style="margin-top:18px">
-<h3>Publication</h3>
-<p>Telemedicine in Global Healthcare: A Comprehensive Survey on Patient Outcomes, Accessibility, and Implementation Challenges</p>
-</div>
-</div></section>
-
-<section id="contact"><div class="container">
-<div class="contact-box reveal">
-<div><h2>Let's Connect</h2><p>Open to QA Engineer, Software Test Engineer, QA Automation and SDET opportunities.</p></div>
-<div class="contact-links">
-<a href="mailto:rohitkumargupta1007@gmail.com" data-i="lucide:mail">Email</a>
-<a href="https://www.linkedin.com/in/rohitkumargupta10/" target="_blank" rel="noopener" data-i="mdi:linkedin">LinkedIn</a>
-<a href="https://github.com/RohitKumarGupta10" target="_blank" rel="noopener" data-i="simple-icons:github">GitHub</a>
-<a href="https://rohit-resume-three.vercel.app/" target="_blank" rel="noopener" data-i="lucide:globe">Portfolio</a>
-</div>
-</div>
-</div></section>
-
-<footer><div class="container">© <span id="year"></span> Rohit Kumar Gupta · QA Engineer</div></footer>
-
-<button class="icon-btn" id="topButton" title="Back to top" aria-label="Back to top"><iconify-icon icon="lucide:arrow-up"></iconify-icon></button>
-
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-$("#year").textContent=new Date().getFullYear();
-
-/* Icons: data-i attribute, or auto-match on tag text */
-const M={"Python":"simple-icons:python","Selenium":"simple-icons:selenium","GitHub Actions":"simple-icons:githubactions","Razorpay":"simple-icons:razorpay","PhonePe":"simple-icons:phonepe","Comviva":"lucide:smartphone","Adyen":"simple-icons:adyen","Firebase":"simple-icons:firebase","n8n":"simple-icons:n8n","Activepieces":"lucide:puzzle","AI Agents":"lucide:bot","GitHub Copilot":"simple-icons:githubcopilot","MCP Tools":"lucide:plug-zap","Performance":"lucide:gauge","Functional Testing":"lucide:circle-check","Integration Testing":"lucide:blocks","AI-assisted Test Generation":"lucide:sparkles","Workflow Automation":"lucide:workflow"};
-$$("[data-i],.tag").forEach(e=>{const n=e.dataset.i||M[e.textContent.trim()];if(n)e.insertAdjacentHTML("afterbegin",`<iconify-icon class="ic" icon="${n}"></iconify-icon>`)});
-
-/* Flows + marquee */
-$$(".flow").forEach(f=>[...f.children].forEach((c,i)=>c.style.setProperty("--i",i)));
-const tr=$("#track");tr.innerHTML+=tr.innerHTML;
-
-/* Theme */
-const root=document.documentElement,tb=$("#theme");
-const setTheme=t=>{root.dataset.theme=t;tb.innerHTML=`<iconify-icon icon="lucide:${t==="dark"?"sun":"moon"}"></iconify-icon>`;try{localStorage.setItem("theme",t)}catch(e){}};
-let saved;try{saved=localStorage.getItem("theme")}catch(e){}
-setTheme(saved||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
-tb.onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
-
-/* Mobile menu */
-$("#menu").onclick=()=>$("#links").classList.toggle("open");
-$$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
-
-/* Typing roles */
-const R=["Software Quality Assurance Engineer","API & Integration Tester","Playwright Automation","Payment Gateway Tester","Salesforce & CRM Tester"],T=$("#type");
-let ri=0,ci=0,del=false;
-(function type(){const w=R[ri];T.textContent=w.slice(0,ci);
-if(calm){T.textContent=R[0];return}
-if(!del&&ci===w.length){del=true;return setTimeout(type,1700)}
-if(del&&ci===0){del=false;ri=(ri+1)%R.length}
-ci+=del?-1:1;setTimeout(type,del?30:65)})();
-
-/* Scroll: progress bar, back-to-top */
-const bar=$("#bar"),topBtn=$("#topButton");
-addEventListener("scroll",()=>{const h=root.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%";topBtn.classList.toggle("show",scrollY>500)},{passive:true});
-topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
-
-/* Active nav link */
-const links=$$("#links a");
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-$$("section[id]").forEach(s=>so.observe(s));
-
-/* Count-up */
-function count(el){const to=+el.dataset.n,d=+el.dataset.d||0,s=el.dataset.s||"",t0=performance.now();
-(function f(t){const p=calm?1:Math.min((t-t0)/1200,1),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(d)+s;if(p<1)requestAnimationFrame(f)})(t0)}
-
-/* Reveal + bars + counters when in view */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
-const el=e.target;el.classList.add("in");
-if(el.dataset.w)el.style.width=el.dataset.w+"%";
-if(el.dataset.n)count(el);io.unobserve(el)}),{threshold:.12});
-$$(".reveal,[data-w],[data-n]").forEach((el,i)=>{if(el.classList.contains("reveal"))el.style.transitionDelay=(i%4)*70+"ms";io.observe(el)});
-
-/* Cursor spotlight on cards */
-$$(".card,.skill-card,.project,.coverage,.cert").forEach(c=>{c.classList.add("spot");
-c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")})});
-</script>
-</body>
-</html>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:0369A1,100:06B6D4&height=110&section=footer" width="100%"/>
